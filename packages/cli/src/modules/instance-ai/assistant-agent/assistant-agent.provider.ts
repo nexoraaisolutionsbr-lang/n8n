@@ -1375,7 +1375,7 @@ export class AssistantAgentProvider implements SystemAgentProvider<AssistantSand
 		return { status: 'accepted', lines: credentialLines, credentials: allowedCredentials };
 	}
 
-	/** The turn overrides supply the prompt version. The client request supplies only the Browser Use report. */
+	/** The turn overrides supply the prompt version and the observer threshold. The client request supplies only the Browser Use report. */
 	private createTurnState(threadId: string, options: AssistantTurnOptions): AssistantTurnState {
 		const overrides = this.turnOverrides;
 		return {
@@ -1383,7 +1383,7 @@ export class AssistantAgentProvider implements SystemAgentProvider<AssistantSand
 			setPromptConfiguration: () => {},
 			setSetupPanelEnabled: () => {},
 			getBrowserUseAvailable: () => options.request.browserUseAvailable,
-			getObserverThresholdTokens: () => undefined,
+			getObserverThresholdTokens: () => overrides.getObserverThresholdTokens(threadId),
 		};
 	}
 
