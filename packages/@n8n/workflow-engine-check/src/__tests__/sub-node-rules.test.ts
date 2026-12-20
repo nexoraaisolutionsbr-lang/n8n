@@ -126,6 +126,15 @@ describe('sub-node rules', () => {
 			],
 		],
 		[
+			'AI vendor nodes as tools',
+			[
+				[chatModel(), 'ai_languageModel'],
+				[node('Anthropic', '@n8n/n8n-nodes-langchain.anthropicTool'), 'ai_tool'],
+				[node('Gemini', '@n8n/n8n-nodes-langchain.googleGeminiTool'), 'ai_tool'],
+				[node('Ollama', '@n8n/n8n-nodes-langchain.ollamaTool'), 'ai_tool'],
+			],
+		],
+		[
 			'a disabled memory sub-node, which engine v2 skips',
 			[
 				[chatModel(), 'ai_languageModel'],
@@ -255,12 +264,6 @@ describe('sub-node rules', () => {
 		[
 			'the Chat node as a tool',
 			node('Chat', '@n8n/n8n-nodes-langchain.chatTool'),
-			'ai_tool',
-			'AI_TOOL_NOT_SUPPORTED',
-		],
-		[
-			'an AI vendor node as a tool',
-			node('Anthropic', '@n8n/n8n-nodes-langchain.anthropicTool'),
 			'ai_tool',
 			'AI_TOOL_NOT_SUPPORTED',
 		],
